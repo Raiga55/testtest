@@ -1,0 +1,104 @@
+:root {
+  --bg: #f6f7f9;
+  --card-bg: #ffffff;
+  --text: #111318;
+  --muted: #5b5f6a;
+  --accent: #2d7ef7;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 360px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 4 / 5; /* 縦長の写真を想定 */
+  border-radius: calc(var(--radius) - 4px);
+  background-color: #eef1f6;
+  /* 写真を設定する場合は --photo-url を指定 (例: --photo-url: url('me.jpg')) */
+  background-image: var(--photo-url, none), linear-gradient(135deg, #eef1f6, #e3e7ee);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  border: 2px dashed #c7cfdb;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.photo::after {
+  content: "写真をここに";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #8a94a6;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  opacity: calc(1 - var(--has-photo, 0)); /* --has-photo: 1 で非表示に */
+}
+
+.content h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.lead {
+  margin: 0 0 18px;
+  color: var(--muted);
+}
+
+.content h2 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+}
+
+.content p { margin: 0 0 12px; }
+.content ul { margin: 0 0 6px 1.2em; padding: 0; }
+.content a { color: var(--accent); text-decoration: none; }
+.content a:hover { text-decoration: underline; }
+
+@media (max-width: 720px) {
+  .card { padding: 22px; }
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .photo { aspect-ratio: 1 / 1; } /* モバイルは正方形で見栄え良く */
+}
+
+.footer {
+  max-width: 1000px;
+  margin: 12px auto 40px;
+  padding: 0 20px;
+  color: #8a8f99;
+  font-size: 12px;
+}
+
